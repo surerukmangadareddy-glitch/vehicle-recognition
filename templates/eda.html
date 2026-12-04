@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Exploratory Data Analysis</h1>
+{% if r %}
+<table>
+  <tr><th>Split</th>{% for c in r.classes %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for split, d in r.counts.items() %}
+  <tr><td>{{ split }}</td>{% for c in r.classes %}<td>{{ d[c] }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+{% endif %}
+<h3>Images per split and class</h3>
+<img src="{{ url_for('static', filename='charts/class_counts.png') }}" alt="class counts">
+<h3>Sample images</h3>
+<img src="{{ url_for('static', filename='charts/samples.png') }}" alt="samples">
+{% endblock %}

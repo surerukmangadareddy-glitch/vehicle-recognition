@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="cards">
+  <div class="card"><span>Test accuracy</span><b>{{ "%.2f"|format(r.test_accuracy * 100) }}%</b></div>
+  <div class="card"><span>F1 score</span><b>{{ "%.3f"|format(r.f1) }}</b></div>
+  <div class="card"><span>Parameters</span><b>{{ "{:,}".format(r.parameters) }}</b></div>
+  <div class="card"><span>Latency (CPU)</span><b>{{ "%.2f"|format(r.latency_ms) }} ms</b></div>
+</div>
+<h3>Training curves</h3>
+<img src="{{ url_for('static', filename='charts/' ~ name ~ '_curves.png') }}" alt="curves">
+<h3>Confusion matrix (rows = actual, columns = predicted)</h3>
+<table>
+  <tr><th></th>{% for c in r.classes %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for row in r.confusion_matrix %}
+  <tr><th>{{ r.classes[loop.index0] }}</th>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+{% endblock %}

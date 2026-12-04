@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="cards">
+  <div class="card"><span>Accuracy</span><b>{{ "%.0f"|format(r.accuracy * 100) }}%</b></div>
+  <div class="card"><span>Gate</span><b>{{ r.gate }}</b></div>
+</div>
+<h3>Truth table and predictions</h3>
+<table>
+  <tr><th>X1</th><th>X2</th><th>Actual</th><th>Probability</th><th>Predicted</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.x1 }}</td><td>{{ row.x2 }}</td><td>{{ row.actual }}</td>
+    <td>{{ "%.4f"|format(row.prob) }}</td><td>{{ row.pred }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

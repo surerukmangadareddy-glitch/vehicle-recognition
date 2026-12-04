@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Try a prediction</h1>
+<p>Upload a photo of a car or a bike and choose which trained model should classify it.</p>
+
+<form method="post" enctype="multipart/form-data" class="predict-form">
+  <label>Model
+    <select name="model">
+      {% for key, label in MODELS.items() %}
+      <option value="{{ key }}" {% if key == chosen %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Image
+    <input type="file" name="image" accept="image/*">
+  </label>
+  <button type="submit">Predict</button>
+</form>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if result %}
+<div class="cards">
+  <div class="card"><span>Predicted class</span><b>{{ result.label }}</b></div>
+  <div class="card"><span>Confidence</span><b>{{ "%.1f"|format(result.confidence * 100) }}%</b></div>
+</div>
+<img class="preview" src="data:image/png;base64,{{ result.image }}" alt="uploaded image">
+<h3>Class scores</h3>
+{% for s in result.scores %}
+<div class="bar-row">
+  <span>{{ s.name }}</span>
+  <div class="bar"><div style="width: {{ '%.1f'|format(s.prob * 100) }}%"></div></div>
+  <span>{{ "%.1f"|format(s.prob * 100) }}%</span>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

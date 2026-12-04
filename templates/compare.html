@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Model comparison</h1>
+<table>
+  <tr><th>Model</th><th>Accuracy %</th><th>F1</th><th>Parameters</th><th>Latency (ms)</th><th>Input size</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.name }}</td><td>{{ "%.2f"|format(r.accuracy * 100) }}</td>
+    <td>{{ "%.3f"|format(r.f1) }}</td><td>{{ "{:,}".format(r.parameters) }}</td>
+    <td>{{ "%.2f"|format(r.latency_ms) }}</td><td>{{ r.img_size }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<img src="{{ url_for('static', filename='charts/model_comparison.png') }}" alt="comparison">
+{% endblock %}

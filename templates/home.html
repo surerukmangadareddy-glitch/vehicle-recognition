@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome to your lab</h1>
+<p>From simple logic to vehicle recognition: Bike vs Car.</p>
+<div class="cards">
+  <a class="card" href="{{ url_for('gate', name='and_perceptron') }}"><span>Perceptron</span><b>AND Gate</b></a>
+  <a class="card" href="{{ url_for('gate', name='or_perceptron') }}"><span>Perceptron</span><b>OR Gate</b></a>
+  <a class="card" href="{{ url_for('gate', name='xor_mlp') }}"><span>MLP</span><b>XOR Gate</b></a>
+  <a class="card" href="{{ url_for('eda') }}"><span>Dataset</span><b>EDA</b></a>
+  {% for key, label in MODELS.items() %}
+  <a class="card" href="{{ url_for('model', name=key) }}"><span>Model</span><b>{{ label }}</b></a>
+  {% endfor %}
+  <a class="card" href="{{ url_for('compare') }}"><span>Summary</span><b>Comparison</b></a>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0d1020; color: #e8eaf6; font-family: Segoe UI, Arial, sans-serif; }
+header { padding: 14px 24px; background: #151a30; border-bottom: 1px solid #262c4a; display: flex; align-items: center; gap: 16px; }
+header h2 { margin: 0; }
+header span { color: #9aa3d6; font-size: 14px; }
+.layout { display: flex; min-height: calc(100vh - 60px); }
+nav { width: 240px; background: #121629; padding: 16px; border-right: 1px solid #262c4a; }
+nav a { display: block; padding: 8px 12px; margin: 2px 0; color: #cfd4f5; text-decoration: none; border-radius: 8px; }
+nav a:hover { background: #6d4aff; color: #fff; }
+.group { margin: 18px 0 6px; font-size: 12px; letter-spacing: 1px; color: #7c85b8; }
+main { flex: 1; padding: 28px 36px; }
+h1 { margin-top: 0; }
+.cards { display: flex; flex-wrap: wrap; gap: 16px; margin: 18px 0 28px; }
+.card { background: #171c35; border: 1px solid #262c4a; border-radius: 12px; padding: 16px 22px; min-width: 190px; color: #e8eaf6; text-decoration: none; }
+.card span { display: block; font-size: 12px; color: #9aa3d6; margin-bottom: 6px; }
+.card b { font-size: 22px; }
+a.card:hover { border-color: #6d4aff; }
+table { border-collapse: collapse; margin: 12px 0 24px; }
+th, td { border: 1px solid #262c4a; padding: 8px 16px; text-align: center; }
+th { background: #171c35; color: #b9c0ee; }
+img { max-width: 100%; background: #fff; border-radius: 8px; margin-bottom: 18px; }
+.predict-form { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; margin: 18px 0 24px; }
+.predict-form label { display: flex; flex-direction: column; gap: 6px; color: #b9c0ee; font-size: 14px; }
+.predict-form select, .predict-form input { background: #171c35; color: #e8eaf6; border: 1px solid #262c4a; border-radius: 8px; padding: 8px 12px; }
+.predict-form button { background: #6d4aff; color: #fff; border: 0; border-radius: 8px; padding: 10px 22px; font-size: 15px; cursor: pointer; }
+.error { color: #ff7b8a; }
+.preview { max-width: 320px; }
+.bar-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; max-width: 520px; }
+.bar-row > span:first-child { width: 50px; }
+.bar { flex: 1; height: 12px; background: #262c4a; border-radius: 6px; overflow: hidden; }
+.bar div { height: 100%; background: #6d4aff; }

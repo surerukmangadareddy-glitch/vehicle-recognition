@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicle Recognition Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h2>Vehicle Category Recognition</h2>
+    <span>Deep Learning Lab &amp; Classification Dashboard</span>
+  </header>
+  <div class="layout">
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+
+      <p class="group">PERCEPTRON</p>
+      <a href="{{ url_for('gate', name='and_perceptron') }}">and_perceptron.py</a>
+      <a href="{{ url_for('gate', name='or_perceptron') }}">or_perceptron.py</a>
+
+      <p class="group">MLP</p>
+      <a href="{{ url_for('gate', name='xor_mlp') }}">xor_mlp.py</a>
+
+      <p class="group">DATASET</p>
+      <a href="{{ url_for('eda') }}">EDA</a>
+
+      <p class="group">MODELS</p>
+      {% for key, label in MODELS.items() %}
+        <a href="{{ url_for('model', name=key) }}">{{ label }}</a>
+      {% endfor %}
+
+      <p class="group">SUMMARY</p>
+      <a href="{{ url_for('compare') }}">Model comparison</a>
+            <a href="{{ url_for('predict_page') }}">Try a prediction</a>
+    </nav>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>
