@@ -1,0 +1,7 @@
+torch
+torchvision
+flask
+matplotlib
+scikit-learn
+pillow
+kagglehub

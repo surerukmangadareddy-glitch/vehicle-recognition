@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.idea/
+data/
+saved_models/
+*.pth
+*.keras
+archive (1)/

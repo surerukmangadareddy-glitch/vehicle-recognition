@@ -1,0 +1,20 @@
+{
+  "classes": [
+    "Bike",
+    "Car"
+  ],
+  "counts": {
+    "train": {
+      "Bike": 1400,
+      "Car": 1400
+    },
+    "val": {
+      "Bike": 300,
+      "Car": 300
+    },
+    "test": {
+      "Bike": 300,
+      "Car": 300
+    }
+  }
+}
